@@ -55,7 +55,7 @@ export const TOOLS: Tool[] = [
     title: 'Проценты',
     description: 'Процент от числа, доля в процентах, прибавка и вычет процента.',
     tags: ['проценты', 'процент', 'доля', 'скидка', 'калькулятор'],
-    component: lazy(() => import('@/tools/finance/percent/Percent.tsx')),
+    component: lazy(() => import('@/tools/finance/percent/Percent')),
   },
   {
     id: 'unit-price',
@@ -63,7 +63,7 @@ export const TOOLS: Tool[] = [
     title: 'Цена за кг и литр',
     description: 'Сравнивает цену за килограмм, литр или штуку у двух товаров.',
     tags: ['цена', 'килограмм', 'литр', 'выгода', 'сравнение', 'магазин'],
-    component: lazy(() => import('@/tools/home/unit-price/UnitPrice.tsx')),
+    component: lazy(() => import('@/tools/home/unit-price/UnitPrice')),
   },
   {
     id: 'discount-cashback',

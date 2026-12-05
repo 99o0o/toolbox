@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addPercent, percentOf, shareOf, subtractPercent } from './percent'
+import { addPercent, percentOf, shareOf, subtractPercent } from './calc'
 
 describe('percent', () => {
   it('считает процент от числа', () => {

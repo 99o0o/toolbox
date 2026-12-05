@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { baseUnitLabel, compareUnitPrices, pricePerBase, toBaseQuantity } from './unitPrice'
+import { baseUnitLabel, compareUnitPrices, pricePerBase, toBaseQuantity } from './calc'
 
 describe('unitPrice', () => {
   it('нормализует граммы в килограммы и миллилитры в литры', () => {
@@ -27,7 +27,7 @@ describe('unitPrice', () => {
     const b = pricePerBase(150, 1, 'кг')
     const result = compareUnitPrices(a, b)
     expect(result.cheaper).toBe('a')
-    expect(result.diffPercent).toBeCloseTo(50, 5)
+    expect(result.diffPercent).toBeCloseTo(33.333, 2)
     expect(compareUnitPrices(a, a).cheaper).toBe('tie')
   })
 

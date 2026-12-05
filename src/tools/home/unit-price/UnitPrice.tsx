@@ -8,7 +8,7 @@ import {
   UNIT_OPTIONS,
   type Unit,
   type UnitPrice,
-} from './unitPrice'
+} from './calc'
 
 type ProductInput = {
   price: string

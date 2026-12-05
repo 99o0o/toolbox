@@ -30,7 +30,7 @@ export function pricePerBase(price: number, quantity: number, unit: Unit): UnitP
 
 export type Comparison = {
   cheaper: 'a' | 'b' | 'tie' | null
-  /** На сколько процентов дороже вариант дороже дешёвого. */
+  /** На сколько процентов дешёвый вариант дешевле дорогого. */
   diffPercent: number
 }
 
@@ -44,7 +44,7 @@ export function compareUnitPrices(a: UnitPrice, b: UnitPrice): Comparison {
   const high = Math.max(a.perBase, b.perBase)
   return {
     cheaper: a.perBase < b.perBase ? 'a' : 'b',
-    diffPercent: ((high - low) / low) * 100,
+    diffPercent: ((high - low) / high) * 100,
   }
 }
 

@@ -35,14 +35,20 @@ export default function DiscountCashback() {
     parseNumber(monthsInput),
     parseNumber(rateInput),
   )
-  const best = bestOption(deal)
-  const verdict = best ? `Выгоднее: ${OPTION_LABELS[best]}` : '—'
-
   const options: { key: OptionKey; value: number }[] = [
     { key: 'discount', value: deal.discount },
     { key: 'cashback', value: deal.cashback },
     { key: 'installment', value: deal.installment },
   ]
+  const finiteValues = options.map((option) => option.value).filter((value) => Number.isFinite(value))
+  const minValue = finiteValues.length > 0 ? Math.min(...finiteValues) : Number.NaN
+  const tied = finiteValues.filter((value) => Math.abs(value - minValue) < 0.005).length > 1
+  const best = bestOption(deal)
+  const verdict = best
+    ? tied
+      ? 'Варианты равнозначны'
+      : `Выгоднее: ${OPTION_LABELS[best]}`
+    : '—'
 
   return (
     <div className="max-w-2xl space-y-4">
@@ -102,7 +108,10 @@ export default function DiscountCashback() {
       <div aria-live="polite" className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-3">
           {options.map((option) => {
-            const active = best === option.key
+            const active =
+              Number.isFinite(option.value) &&
+              Math.abs(option.value - minValue) < 0.005 &&
+              (tied || best === option.key)
             return (
               <div
                 key={option.key}

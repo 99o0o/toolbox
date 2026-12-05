@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import CopyButton from '@/components/CopyButton'
 import { formatNumber, formatPercent, parseNumber } from '@/lib/format'
-import { addPercent, percentOf, shareOf, subtractPercent, type PercentMode } from './percent'
+import { addPercent, percentOf, shareOf, subtractPercent, type PercentMode } from './calc'
 
 const MODES: { id: PercentMode; label: string }[] = [
   { id: 'of', label: 'X% от A' },

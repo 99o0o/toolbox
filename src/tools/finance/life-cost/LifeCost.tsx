@@ -41,7 +41,7 @@ export default function LifeCost() {
 
   const hoursText = withUnit(hours, 'ч')
   const daysText = withUnit(days, 'дн.')
-  const monthsText = withUnit(months, 'мес.')
+  const monthsText = withUnit(months, 'мес.', 2)
   const shareText = formatPercent(share)
 
   const summary = `Часы: ${hoursText}; дни: ${daysText}; накопления: ${monthsText}; доля дохода: ${shareText}`
