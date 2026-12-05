@@ -1,6 +1,8 @@
 # Задачи
 
-## A — Каркас, реестр и деплой [ ]
+## A — Каркас, реестр и деплой [x]
+Готово: коммит 3f684c9, сайт https://99o0o.github.io/toolbox/ опубликован через GitHub Actions.
+Приёмка на Pages пройдена: главная, `#/tool/hello`, F5 без 404, манифест, service worker, 360px.
 Проект: C:\Users\990\proj\sait. Стек: React 19 + TS + Vite + Tailwind 4. Сборка: `npm run build`. Запуск: `npm run dev`.
 Репозиторий: рабочее имя `toolbox` (подтвердить у владельца).
 
