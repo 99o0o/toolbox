@@ -49,6 +49,38 @@ export const TOOLS: Tool[] = [
     tags: ['hello', 'демо', 'тест', 'пример'],
     component: lazy(() => import('@/tools/demo/hello/Hello')),
   },
+  {
+    id: 'percent',
+    group: 'finance',
+    title: 'Проценты',
+    description: 'Процент от числа, доля в процентах, прибавка и вычет процента.',
+    tags: ['проценты', 'процент', 'доля', 'скидка', 'калькулятор'],
+    component: lazy(() => import('@/tools/finance/percent/Percent.tsx')),
+  },
+  {
+    id: 'unit-price',
+    group: 'home',
+    title: 'Цена за кг и литр',
+    description: 'Сравнивает цену за килограмм, литр или штуку у двух товаров.',
+    tags: ['цена', 'килограмм', 'литр', 'выгода', 'сравнение', 'магазин'],
+    component: lazy(() => import('@/tools/home/unit-price/UnitPrice.tsx')),
+  },
+  {
+    id: 'discount-cashback',
+    group: 'finance',
+    title: 'Скидка, кэшбэк или рассрочка',
+    description: 'Сравнивает эффективную цену со скидкой, кэшбэком и рассрочкой.',
+    tags: ['скидка', 'кэшбэк', 'рассрочка', 'вклад', 'цена', 'выгода'],
+    component: lazy(() => import('@/tools/finance/discount-cashback/DiscountCashback')),
+  },
+  {
+    id: 'life-cost',
+    group: 'finance',
+    title: 'Сколько жизни стоит',
+    description: 'Переводит цену в часы работы, дни и месяцы накоплений.',
+    tags: ['жизнь', 'часы', 'зарплата', 'накопления', 'доход', 'цена'],
+    component: lazy(() => import('@/tools/finance/life-cost/LifeCost')),
+  },
 ]
 
 export function getTool(id: string): Tool | undefined {
