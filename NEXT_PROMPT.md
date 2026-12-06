@@ -19,8 +19,9 @@ React 19 + TS + Vite + Tailwind 4 + HashRouter, PWA, GitHub Pages.
 Не читай весь проект. Нужные файлы — точечно.
 
 Состояние: A–J готовы, 58 инструментов, 367 тестов, build/test/lint зелёные.
-Последний коммит — feat: J3 mp3 tags; main впереди origin/main на 3 коммита.
-Проверь git log -1 и git status.
+Последний содержательный коммит — 23dfe8f feat: piano chords and sustain modes;
+main может быть впереди origin/main на 1 docs-коммит. J закрыт, включая аккорды
+и режимы пианино «Коротко/Держать/Педаль». Проверь git log -1 и git status.
 
 Задача: сделать только K1 — четыре инструмента, группа media. Ничего из K2–N2 не трогать.
 Новых зависимостей нет: canvas, `src/lib/image`, `src/lib/download`.
