@@ -130,6 +130,22 @@ export const TOOLS: Tool[] = [
     component: lazy(() => import('@/tools/text/teleprompter/Teleprompter')),
   },
   {
+    id: 'photo-to-pdf',
+    group: 'text',
+    title: 'Фото в PDF',
+    description: 'Собирает фотографии в PDF: порядок, A4 или авто, ориентация, поля и вписывание.',
+    tags: ['pdf', 'фото', 'изображения', 'a4', 'документ', 'сборка', 'скачать'],
+    component: lazy(() => import('@/tools/pdf/photo-to-pdf/PhotoToPdf')),
+  },
+  {
+    id: 'pdf-pages',
+    group: 'text',
+    title: 'Страницы из PDF',
+    description: 'Выбирает страницы из PDF и собирает новый файл в нужном порядке.',
+    tags: ['pdf', 'страницы', 'извлечь', 'разделить', 'порядок', 'документ'],
+    component: lazy(() => import('@/tools/pdf/pdf-pages/PdfPages')),
+  },
+  {
     id: 'color-picker',
     group: 'color',
     title: 'Пипетка',
