@@ -82,6 +82,22 @@ export const TOOLS: Tool[] = [
     component: lazy(() => import('@/tools/finance/life-cost/LifeCost')),
   },
   {
+    id: 'currency-converter',
+    group: 'finance',
+    title: 'Конвертер валют',
+    description: 'Пересчитывает суммы по курсу ЦБ или ручному курсу, работает офлайн по кэшу.',
+    tags: ['валюта', 'курс', 'доллар', 'евро', 'цб', 'обмен', 'конвертер'],
+    component: lazy(() => import('@/tools/finance/currency-converter/CurrencyConverter')),
+  },
+  {
+    id: 'inflation-calculator',
+    group: 'finance',
+    title: 'Калькулятор инфляции',
+    description: 'Показывает, как инфляция в России и США меняла покупательную способность денег.',
+    tags: ['инфляция', 'цены', 'покупательная способность', 'росстат', 'деньги', 'калькулятор'],
+    component: lazy(() => import('@/tools/finance/inflation-calculator/InflationCalculator')),
+  },
+  {
     id: 'ppi',
     group: 'devices',
     title: 'PPI экрана',
