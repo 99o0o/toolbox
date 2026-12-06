@@ -82,6 +82,14 @@ export const TOOLS: Tool[] = [
     component: lazy(() => import('@/tools/color/gradient/GradientBuilder')),
   },
   {
+    id: 'photo-editor',
+    group: 'media',
+    title: 'Фоторедактор',
+    description: 'Кадрирование, поворот, зеркало, ресайз, сжатие и удаление EXIF.',
+    tags: ['фото', 'кадрирование', 'поворот', 'ресайз', 'сжатие', 'exif', 'jpeg', 'png', 'webp'],
+    component: lazy(() => import('@/tools/photo/photo-editor/PhotoEditor')),
+  },
+  {
     id: 'percent',
     group: 'finance',
     title: 'Проценты',
