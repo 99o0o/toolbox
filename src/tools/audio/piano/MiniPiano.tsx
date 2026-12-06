@@ -1,0 +1,89 @@
+import { MAX_OCTAVE, MIN_OCTAVE } from '@/lib/audio/notes'
+import { formatPercent } from '@/lib/format'
+import usePiano from './usePiano'
+
+const BLACK_WIDTH = 100 / 7
+
+export default function MiniPiano() {
+  const { octave, setOctave, volume, setVolume, lastNote, keys, play } = usePiano()
+  const whiteKeys = keys.filter((key) => !key.black)
+  const blackKeys = keys.filter((key) => key.black)
+
+  return (
+    <div className="max-w-2xl space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-2 text-sm">
+          Октава
+          <select
+            value={octave}
+            onChange={(event) => setOctave(Number(event.target.value))}
+            className="rounded border border-neutral-300 px-2 py-1"
+          >
+            {Array.from({ length: MAX_OCTAVE - MIN_OCTAVE + 1 }, (_, index) => MIN_OCTAVE + index).map(
+              (value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ),
+            )}
+          </select>
+        </label>
+        <label className="flex min-w-0 flex-1 items-center gap-2 text-sm">
+          <span className="whitespace-nowrap">Громкость {formatPercent(volume, 0)}</span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={volume}
+            onChange={(event) => setVolume(Number(event.target.value))}
+            className="min-w-0 flex-1"
+          />
+        </label>
+      </div>
+
+      <div className="relative h-44 select-none overflow-hidden rounded border border-neutral-300 sm:h-56">
+        <div className="flex h-full">
+          {whiteKeys.map((key) => (
+            <button
+              key={key.name}
+              type="button"
+              onClick={() => play(key)}
+              className="flex flex-1 items-end justify-center border-r border-neutral-300 bg-white pb-2 text-xs text-neutral-600 last:border-r-0 hover:bg-neutral-100 active:bg-neutral-200"
+              aria-label={`${key.label}, октава ${octave}`}
+            >
+              {key.label}
+            </button>
+          ))}
+        </div>
+        {blackKeys.map((key) => {
+          const whiteBefore = keys.filter(
+            (item) => !item.black && item.midi < key.midi,
+          ).length
+          return (
+            <button
+              key={key.name}
+              type="button"
+              onClick={() => play(key)}
+              style={{
+                left: `calc(${whiteBefore * BLACK_WIDTH}% - ${BLACK_WIDTH * 0.35}%)`,
+                width: `${BLACK_WIDTH * 0.7}%`,
+              }}
+              className="absolute top-0 h-1/2 rounded-b border border-neutral-900 bg-neutral-900 text-[10px] text-white hover:bg-neutral-700 active:bg-neutral-600"
+              aria-label={`${key.label}, октава ${octave}`}
+            >
+              {key.name}
+            </button>
+          )
+        })}
+      </div>
+
+      <p className="text-sm text-neutral-600">
+        {lastNote ? `Прозвучала нота: ${lastNote}` : 'Нажмите клавишу — нота звучит с мягкой атакой и затуханием.'}
+      </p>
+      <p className="text-xs text-neutral-500">
+        Звук синтезируется через Web Audio, без сэмплов и загрузок. Наушники не обязательны.
+      </p>
+    </div>
+  )
+}

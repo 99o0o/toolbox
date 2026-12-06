@@ -484,6 +484,30 @@ export const TOOLS: Tool[] = [
     tags: ['диктофон', 'запись', 'микрофон', 'голос', 'wav', 'пауза', 'mediaRecorder'],
     component: lazy(() => import('@/tools/audio/recorder/VoiceRecorder')),
   },
+  {
+    id: 'mini-piano',
+    group: 'audio',
+    title: 'Мини-пианино',
+    description: 'Клавиши одной октавы с мягкой атакой, выбором октавы и громкости.',
+    tags: ['пианино', 'ноты', 'клавиши', 'синтезатор', 'октава', 'web audio', 'звук'],
+    component: lazy(() => import('@/tools/audio/piano/MiniPiano')),
+  },
+  {
+    id: 'metronome',
+    group: 'audio',
+    title: 'Метроном',
+    description: 'Темп 30–240 BPM, акцент на первой доле и визуальный счёт.',
+    tags: ['метроном', 'темп', 'bpm', 'ритм', 'доли', 'акцент', 'музыка'],
+    component: lazy(() => import('@/tools/audio/metronome/Metronome')),
+  },
+  {
+    id: 'noise-generator',
+    group: 'audio',
+    title: 'Генератор шума',
+    description: 'Белый, розовый и коричневый шум с громкостью и остановкой.',
+    tags: ['шум', 'белый шум', 'розовый шум', 'коричневый шум', 'сон', 'концентрация', 'звук'],
+    component: lazy(() => import('@/tools/audio/noise/NoiseGenerator')),
+  },
 ]
 
 export function getTool(id: string): Tool | undefined {
