@@ -65,6 +65,7 @@ export default function CurrencyConverter() {
   }
 
   const editManual = (code: string, raw: string) => {
+    if (code === 'RUB') return
     setManualText((prev) => ({ ...prev, [code]: raw }))
     const value = parseNumber(raw)
     if (Number.isFinite(value) && value > 0) {
@@ -198,26 +199,19 @@ export default function CurrencyConverter() {
 
       {mode === 'manual' ? (
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block text-sm">
-            1 {from} = __ ₽
-            <input
-              inputMode="decimal"
-              value={manualValue(from)}
-              onChange={(event) => editManual(from, event.target.value)}
-              placeholder="0"
-              className="mt-1 block w-full rounded border border-neutral-300 px-2 py-1"
-            />
-          </label>
-          <label className="block text-sm">
-            1 {to} = __ ₽
-            <input
-              inputMode="decimal"
-              value={manualValue(to)}
-              onChange={(event) => editManual(to, event.target.value)}
-              placeholder="0"
-              className="mt-1 block w-full rounded border border-neutral-300 px-2 py-1"
-            />
-          </label>
+          {[from, to].map((code, index) => (
+            <label key={`${code}-${index}`} className="block text-sm">
+              1 {code} = {code === 'RUB' ? '1' : '__'} ₽
+              <input
+                inputMode="decimal"
+                value={code === 'RUB' ? '1' : manualValue(code)}
+                onChange={(event) => editManual(code, event.target.value)}
+                disabled={code === 'RUB'}
+                placeholder="0"
+                className="mt-1 block w-full rounded border border-neutral-300 px-2 py-1 disabled:bg-neutral-100"
+              />
+            </label>
+          ))}
         </div>
       ) : null}
 

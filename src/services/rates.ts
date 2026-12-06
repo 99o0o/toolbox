@@ -74,13 +74,7 @@ function parseErApi(data: unknown): Rates {
   }
 }
 
-async function fetchJson(url: string, signal: AbortSignal): Promise<unknown> {
-  const response = await fetch(url, { signal })
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return response.json()
-}
-
-function withTimeout(external?: AbortSignal): { signal: AbortSignal; cleanup: () => void } {
+async function fetchJson(url: string, external?: AbortSignal): Promise<unknown> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   const abort = () => controller.abort()
@@ -90,25 +84,22 @@ function withTimeout(external?: AbortSignal): { signal: AbortSignal; cleanup: ()
     else external.addEventListener('abort', abort, { once: true })
   }
 
-  return {
-    signal: controller.signal,
-    cleanup: () => {
-      clearTimeout(timer)
-      external?.removeEventListener('abort', abort)
-    },
+  try {
+    const response = await fetch(url, { signal: controller.signal })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    return await response.json()
+  } finally {
+    clearTimeout(timer)
+    external?.removeEventListener('abort', abort)
   }
 }
 
 export async function fetchRates(signal?: AbortSignal): Promise<Rates> {
-  const { signal: ownSignal, cleanup } = withTimeout(signal)
   try {
-    const data = await fetchJson(CBR_URL, ownSignal)
-    return parseCbr(data)
-  } catch {
-    const data = await fetchJson(ER_URL, ownSignal)
-    return parseErApi(data)
-  } finally {
-    cleanup()
+    return parseCbr(await fetchJson(CBR_URL, signal))
+  } catch (error) {
+    if (signal?.aborted) throw error
+    return parseErApi(await fetchJson(ER_URL, signal))
   }
 }
 
