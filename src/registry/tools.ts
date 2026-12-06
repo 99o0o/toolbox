@@ -468,6 +468,22 @@ export const TOOLS: Tool[] = [
     ],
     component: lazy(() => import('@/tools/audio/audio-editor/AudioEditor')),
   },
+  {
+    id: 'audio-joiner',
+    group: 'audio',
+    title: 'Склейка аудио',
+    description: 'Собирает несколько MP3, WAV или OGG в один файл с нужным порядком.',
+    tags: ['аудио', 'склейка', 'соединить', 'порядок', 'wav', 'mp3', 'ogg', 'конкатенация'],
+    component: lazy(() => import('@/tools/audio/audio-joiner/AudioJoiner')),
+  },
+  {
+    id: 'voice-recorder',
+    group: 'audio',
+    title: 'Диктофон',
+    description: 'Записывает голос с микрофона, ставит паузу и скачивает WAV.',
+    tags: ['диктофон', 'запись', 'микрофон', 'голос', 'wav', 'пауза', 'mediaRecorder'],
+    component: lazy(() => import('@/tools/audio/recorder/VoiceRecorder')),
+  },
 ]
 
 export function getTool(id: string): Tool | undefined {
