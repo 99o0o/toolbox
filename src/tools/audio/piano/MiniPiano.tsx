@@ -1,4 +1,5 @@
-import { MAX_OCTAVE, MIN_OCTAVE } from '@/lib/audio/notes'
+import { useEffect } from 'react'
+import { MAX_OCTAVE, MIN_OCTAVE, noteForKeyCode } from '@/lib/audio/notes'
 import { formatPercent } from '@/lib/format'
 import usePiano from './usePiano'
 
@@ -8,6 +9,32 @@ export default function MiniPiano() {
   const { octave, setOctave, volume, setVolume, lastNote, keys, play } = usePiano()
   const whiteKeys = keys.filter((key) => !key.black)
   const blackKeys = keys.filter((key) => key.black)
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+
+      const note = noteForKeyCode(event.code)
+      if (!note) return
+      const key = keys.find((item) => item.name === note)
+      if (!key) return
+      event.preventDefault()
+      play(key)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [keys, play])
 
   return (
     <div className="max-w-2xl space-y-4">
@@ -80,6 +107,10 @@ export default function MiniPiano() {
 
       <p className="text-sm text-neutral-600">
         {lastNote ? `Прозвучала нота: ${lastNote}` : 'Нажмите клавишу — нота звучит с мягкой атакой и затуханием.'}
+      </p>
+      <p className="text-xs text-neutral-500">
+        Клавиатура: <span className="font-mono">Q W E R T Y U I O P [ ]</span> — ноты по
+        порядку от «До» выбранной октавы. Работает и на русской раскладке.
       </p>
       <p className="text-xs text-neutral-500">
         Звук синтезируется через Web Audio, без сэмплов и загрузок. Наушники не обязательны.

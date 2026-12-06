@@ -33,6 +33,25 @@ export const NOTE_LABELS: Record<NoteName, string> = {
 export const MIN_OCTAVE = 2
 export const MAX_OCTAVE = 6
 
+export const PIANO_KEYBOARD: Array<{ code: string; key: string; note: NoteName }> = [
+  { code: 'KeyQ', key: 'Q', note: 'C' },
+  { code: 'KeyW', key: 'W', note: 'C#' },
+  { code: 'KeyE', key: 'E', note: 'D' },
+  { code: 'KeyR', key: 'R', note: 'D#' },
+  { code: 'KeyT', key: 'T', note: 'E' },
+  { code: 'KeyY', key: 'Y', note: 'F' },
+  { code: 'KeyU', key: 'U', note: 'F#' },
+  { code: 'KeyI', key: 'I', note: 'G' },
+  { code: 'KeyO', key: 'O', note: 'G#' },
+  { code: 'KeyP', key: 'P', note: 'A' },
+  { code: 'BracketLeft', key: '[', note: 'A#' },
+  { code: 'BracketRight', key: ']', note: 'B' },
+]
+
+export function noteForKeyCode(code: string): NoteName | null {
+  return PIANO_KEYBOARD.find((item) => item.code === code)?.note ?? null
+}
+
 export type PianoKey = {
   name: NoteName
   label: string

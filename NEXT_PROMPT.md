@@ -18,7 +18,7 @@ React 19 + TS + Vite + Tailwind 4 + HashRouter, PWA, GitHub Pages.
 
 Не читай весь проект. Нужные файлы — точечно.
 
-Состояние: A–J готовы, 58 инструментов, 365 тестов, build/test/lint зелёные.
+Состояние: A–J готовы, 58 инструментов, 367 тестов, build/test/lint зелёные.
 Последний коммит — feat: J3 mp3 tags; main впереди origin/main на 3 коммита.
 Проверь git log -1 и git status.
 

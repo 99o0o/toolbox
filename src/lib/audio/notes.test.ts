@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { buildOctave, clampOctave, isBlackKey, midiFromNote, noteFrequency } from './notes'
+import {
+  NOTE_NAMES,
+  PIANO_KEYBOARD,
+  buildOctave,
+  clampOctave,
+  isBlackKey,
+  midiFromNote,
+  noteForKeyCode,
+  noteFrequency,
+} from './notes'
 
 describe('noteFrequency', () => {
   it('даёт эталонные частоты', () => {
@@ -48,5 +57,33 @@ describe('buildOctave', () => {
     expect(clampOctave(9)).toBe(6)
     expect(clampOctave(4.4)).toBe(4)
     expect(buildOctave(9)[0].midi).toBe(midiFromNote('C', 6))
+  })
+})
+
+describe('PIANO_KEYBOARD', () => {
+  it('сопоставляет 12 клавиш QWERTY нотам по порядку', () => {
+    expect(PIANO_KEYBOARD.map((item) => item.key)).toEqual([
+      'Q',
+      'W',
+      'E',
+      'R',
+      'T',
+      'Y',
+      'U',
+      'I',
+      'O',
+      'P',
+      '[',
+      ']',
+    ])
+    expect(PIANO_KEYBOARD.map((item) => item.note)).toEqual([...NOTE_NAMES])
+  })
+
+  it('находит ноту по физическому коду клавиши', () => {
+    expect(noteForKeyCode('KeyQ')).toBe('C')
+    expect(noteForKeyCode('KeyP')).toBe('A')
+    expect(noteForKeyCode('BracketLeft')).toBe('A#')
+    expect(noteForKeyCode('BracketRight')).toBe('B')
+    expect(noteForKeyCode('KeyA')).toBeNull()
   })
 })
