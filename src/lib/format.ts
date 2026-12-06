@@ -46,6 +46,17 @@ export function formatFileSize(bytes: number, fractionDigits = 1): string {
   return `${sign}${text} ${FILE_UNITS[unit]}`
 }
 
+/** Секунды в часы:минуты:секунды. Для аудио и таймеров. */
+export function formatClock(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
+  const total = Math.round(seconds)
+  const hours = Math.floor(total / 3600)
+  const minutes = Math.floor((total % 3600) / 60)
+  const rest = total % 60
+  const pad = (value: number) => String(value).padStart(2, '0')
+  return hours > 0 ? `${hours}:${pad(minutes)}:${pad(rest)}` : `${minutes}:${pad(rest)}`
+}
+
 /** Принимает «1 234,5», «1234.5», «1 234,5 ₽». Возвращает NaN, если числа нет. */
 export function parseNumber(input: string): number {
   const cleaned = input.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.').replace(/[^\d.-]/g, '')

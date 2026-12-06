@@ -449,6 +449,25 @@ export const TOOLS: Tool[] = [
     tags: ['base64', 'sha256', 'uuid', 'unix', 'время', 'хеш', 'кодирование', 'разработчик'],
     component: lazy(() => import('@/tools/utils/dev-toolkit/DevToolkit')),
   },
+  {
+    id: 'audio-editor',
+    group: 'audio',
+    title: 'Аудиоредактор',
+    description: 'Обрезка, фейды, громкость, тишина, скорость и экспорт в WAV 16 бит.',
+    tags: [
+      'аудио',
+      'редактор',
+      'обрезка',
+      'фейд',
+      'громкость',
+      'нормализация',
+      'тишина',
+      'скорость',
+      'wav',
+      'mp3',
+    ],
+    component: lazy(() => import('@/tools/audio/audio-editor/AudioEditor')),
+  },
 ]
 
 export function getTool(id: string): Tool | undefined {

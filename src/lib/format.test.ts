@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { formatFileSize, formatMoney, formatNumber, formatPercent, parseNumber } from './format'
+import {
+  formatClock,
+  formatFileSize,
+  formatMoney,
+  formatNumber,
+  formatPercent,
+  parseNumber,
+} from './format'
 
 // Intl использует неразрывные пробелы, для сравнения приводим их к обычным
 const plain = (value: string) => value.replace(/\s/g, ' ')
@@ -18,5 +25,13 @@ describe('format', () => {
     expect(parseNumber('1 234,5')).toBe(1234.5)
     expect(parseNumber('12,50 ₽')).toBe(12.5)
     expect(Number.isNaN(parseNumber('abc'))).toBe(true)
+  })
+
+  it('форматирует секунды как часы:минуты:секунды', () => {
+    expect(formatClock(0)).toBe('0:00')
+    expect(formatClock(65)).toBe('1:05')
+    expect(formatClock(65.7)).toBe('1:06')
+    expect(formatClock(3661)).toBe('1:01:01')
+    expect(formatClock(Number.NaN)).toBe('0:00')
   })
 })
