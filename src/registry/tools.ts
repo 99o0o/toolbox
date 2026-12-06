@@ -81,6 +81,38 @@ export const TOOLS: Tool[] = [
     tags: ['жизнь', 'часы', 'зарплата', 'накопления', 'доход', 'цена'],
     component: lazy(() => import('@/tools/finance/life-cost/LifeCost')),
   },
+  {
+    id: 'ppi',
+    group: 'devices',
+    title: 'PPI экрана',
+    description: 'Считает плотность пикселей и размер пикселя по диагонали и разрешению.',
+    tags: ['ppi', 'экран', 'плотность', 'пиксели', 'монитор', 'диагональ'],
+    component: lazy(() => import('@/tools/devices/ppi/Ppi')),
+  },
+  {
+    id: 'sleep',
+    group: 'home',
+    title: 'Калькулятор сна',
+    description: 'Подсказывает время отбоя и подъёма по циклам сна 90 минут.',
+    tags: ['сон', 'циклы', 'отбой', 'подъём', 'время', 'здоровье'],
+    component: lazy(() => import('@/tools/home/sleep/Sleep')),
+  },
+  {
+    id: 'bmi',
+    group: 'home',
+    title: 'ИМТ',
+    description: 'Индекс массы тела, категория по ВОЗ и здоровый диапазон веса.',
+    tags: ['имт', 'bmi', 'вес', 'рост', 'здоровье', 'категория'],
+    component: lazy(() => import('@/tools/home/bmi/Bmi')),
+  },
+  {
+    id: 'randomizer',
+    group: 'utils',
+    title: 'Рандомайзер',
+    description: 'Монетка, случайные числа и деление на команды.',
+    tags: ['рандом', 'случайное', 'числа', 'монетка', 'команды', 'жребий'],
+    component: lazy(() => import('@/tools/utils/randomizer/Randomizer')),
+  },
 ]
 
 export function getTool(id: string): Tool | undefined {
