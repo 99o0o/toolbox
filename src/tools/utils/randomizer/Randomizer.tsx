@@ -87,7 +87,10 @@ export default function Randomizer() {
               <input
                 inputMode="numeric"
                 value={min}
-                onChange={(event) => setMin(event.target.value)}
+                onChange={(event) => {
+                  setMin(event.target.value)
+                  setNumbers(null)
+                }}
                 className={INPUT_CLASS}
               />
             </label>
@@ -96,7 +99,10 @@ export default function Randomizer() {
               <input
                 inputMode="numeric"
                 value={max}
-                onChange={(event) => setMax(event.target.value)}
+                onChange={(event) => {
+                  setMax(event.target.value)
+                  setNumbers(null)
+                }}
                 className={INPUT_CLASS}
               />
             </label>
@@ -105,7 +111,10 @@ export default function Randomizer() {
               <input
                 inputMode="numeric"
                 value={count}
-                onChange={(event) => setCount(event.target.value)}
+                onChange={(event) => {
+                  setCount(event.target.value)
+                  setNumbers(null)
+                }}
                 className={INPUT_CLASS}
               />
             </label>
@@ -113,7 +122,10 @@ export default function Randomizer() {
               <input
                 type="checkbox"
                 checked={unique}
-                onChange={(event) => setUnique(event.target.checked)}
+                onChange={(event) => {
+                  setUnique(event.target.checked)
+                  setNumbers(null)
+                }}
               />
               Без повторов
             </label>
@@ -149,7 +161,10 @@ export default function Randomizer() {
             Имена через запятую или с новой строки
             <textarea
               value={names}
-              onChange={(event) => setNames(event.target.value)}
+              onChange={(event) => {
+                setNames(event.target.value)
+                setTeams(null)
+              }}
               rows={4}
               placeholder="Аня, Боря, Вера"
               className={INPUT_CLASS}
@@ -160,7 +175,10 @@ export default function Randomizer() {
             <input
               inputMode="numeric"
               value={teamCount}
-              onChange={(event) => setTeamCount(event.target.value)}
+              onChange={(event) => {
+                setTeamCount(event.target.value)
+                setTeams(null)
+              }}
               className={INPUT_CLASS}
             />
           </label>
