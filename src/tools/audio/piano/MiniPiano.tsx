@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { MAX_OCTAVE, MIN_OCTAVE, noteForKeyCode } from '@/lib/audio/notes'
+import { useEffect, useRef, useState } from 'react'
+import { MAX_OCTAVE, MIN_OCTAVE, noteForKeyCode, type NoteName } from '@/lib/audio/notes'
 import { formatPercent } from '@/lib/format'
 import usePiano from './usePiano'
 
@@ -9,6 +9,35 @@ export default function MiniPiano() {
   const { octave, setOctave, volume, setVolume, lastNote, keys, play } = usePiano()
   const whiteKeys = keys.filter((key) => !key.black)
   const blackKeys = keys.filter((key) => key.black)
+  const [activeNote, setActiveNote] = useState<NoteName | null>(null)
+  const flashTimerRef = useRef(0)
+
+  const press = (note: NoteName) => {
+    setActiveNote(note)
+  }
+
+  const release = (note: NoteName) => {
+    setActiveNote((current) => (current === note ? null : current))
+  }
+
+  const flash = (note: NoteName) => {
+    setActiveNote(note)
+    if (flashTimerRef.current) clearTimeout(flashTimerRef.current)
+    flashTimerRef.current = window.setTimeout(() => {
+      flashTimerRef.current = 0
+      setActiveNote((current) => (current === note ? null : current))
+    }, 220)
+  }
+
+  useEffect(() => {
+    setActiveNote(null)
+  }, [octave])
+
+  useEffect(() => {
+    return () => {
+      if (flashTimerRef.current) clearTimeout(flashTimerRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -30,10 +59,25 @@ export default function MiniPiano() {
       if (!key) return
       event.preventDefault()
       play(key)
+      setActiveNote(key.name)
     }
 
+    const onKeyUp = (event: KeyboardEvent) => {
+      const note = noteForKeyCode(event.code)
+      if (!note) return
+      setActiveNote((current) => (current === note ? null : current))
+    }
+
+    const onBlur = () => setActiveNote(null)
+
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener('keyup', onKeyUp)
+    window.addEventListener('blur', onBlur)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('keyup', onKeyUp)
+      window.removeEventListener('blur', onBlur)
+    }
   }, [keys, play])
 
   return (
@@ -75,8 +119,25 @@ export default function MiniPiano() {
             <button
               key={key.name}
               type="button"
-              onClick={() => play(key)}
-              className="flex flex-1 items-end justify-center border-r border-neutral-300 bg-white pb-2 text-xs text-neutral-600 last:border-r-0 hover:bg-neutral-100 active:bg-neutral-200"
+              onClick={(event) => {
+                if (event.detail === 0) {
+                  play(key)
+                  flash(key.name)
+                }
+              }}
+              onPointerDown={() => {
+                press(key.name)
+                play(key)
+              }}
+              onPointerUp={() => release(key.name)}
+              onPointerLeave={() => release(key.name)}
+              onPointerCancel={() => release(key.name)}
+              aria-pressed={activeNote === key.name}
+              className={`flex flex-1 items-end justify-center border-r border-neutral-300 pb-2 text-xs transition-colors last:border-r-0 ${
+                activeNote === key.name
+                  ? 'bg-blue-200 text-blue-900'
+                  : 'bg-white text-neutral-600 hover:bg-neutral-100'
+              }`}
               aria-label={`${key.label}, октава ${octave}`}
             >
               {key.label}
@@ -91,12 +152,29 @@ export default function MiniPiano() {
             <button
               key={key.name}
               type="button"
-              onClick={() => play(key)}
+              onClick={(event) => {
+                if (event.detail === 0) {
+                  play(key)
+                  flash(key.name)
+                }
+              }}
+              onPointerDown={() => {
+                press(key.name)
+                play(key)
+              }}
+              onPointerUp={() => release(key.name)}
+              onPointerLeave={() => release(key.name)}
+              onPointerCancel={() => release(key.name)}
+              aria-pressed={activeNote === key.name}
               style={{
                 left: `calc(${whiteBefore * BLACK_WIDTH}% - ${BLACK_WIDTH * 0.35}%)`,
                 width: `${BLACK_WIDTH * 0.7}%`,
               }}
-              className="absolute top-0 h-1/2 rounded-b border border-neutral-900 bg-neutral-900 text-[10px] text-white hover:bg-neutral-700 active:bg-neutral-600"
+              className={`absolute top-0 h-1/2 rounded-b border text-[10px] text-white transition-colors ${
+                activeNote === key.name
+                  ? 'border-blue-700 bg-blue-500'
+                  : 'border-neutral-900 bg-neutral-900 hover:bg-neutral-700'
+              }`}
               aria-label={`${key.label}, октава ${octave}`}
             >
               {key.name}
