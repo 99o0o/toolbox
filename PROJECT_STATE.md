@@ -64,11 +64,14 @@
 - I: QR — `qrcode` и `jsQR` лениво; ссылки чистятся своим парсером URL; пароли — Web Crypto
   с rejection sampling; Base64 — UTF-8 через TextEncoder, SHA-256 — Web Crypto.
 - Остаток разбит на 12 подэтапов, одна сессия = один подэтап: меньше контекста и риска.
+- `NEXT_PROMPT.md` всегда содержит пром на ближайшую сессию; агент перезаписывает его
+  в конце каждого подэтапа промом на следующий.
 - Open Design — после функциональных этапов, 2–3 захода; контракт и инвентарь в `DESIGN.md`.
 
 ## Окружение
 - Папка: C:\Users\990\proj\sait
-- Git: инициализирован, ветка main, последний локальный коммит — `feat: I utils tools` (см. `git log -1`), remote origin = github.com/99o0o/toolbox
+- Git: инициализирован, ветка main, последний коммит — см. `git log -1` (последний этап —
+  `feat: I utils tools`), remote origin = github.com/99o0o/toolbox
 - Сайт: https://99o0o.github.io/toolbox/
 - Node 22.12+, npm. В PowerShell npm.ps1 может блокироваться ExecutionPolicy — использовать npm.cmd
 - Имя репозитория и домен: не определены (рабочее имя — toolbox)
