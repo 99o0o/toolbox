@@ -515,3 +515,63 @@ build/test/lint зелёные.
 Приёмка: все 12 прямых ссылок открываются; калькулятор считает эталоны; размеры и единицы
 сверены с таблицами; таймзоны считаются через `Intl`; на 360px нет горизонтального скролла;
 консоль без ошибок; build/test/lint зелёные.
+
+## I — Утилиты и фан [x]
+Готово: 8 инструментов, 22 новых теста (290 всего), build/test/lint зелёные.
+Проверено в браузере на 360px: все 8 прямых ссылок открываются, горизонтального скролла
+нет, консоль без ошибок. QR строится в PNG/SVG и распознаётся `jsQR` с фото; ссылка
+чистится от 4 меток; `youtu.be` даёт 4 обложки; рулетка убирает выбранное; шар отвечает;
+3 пароля по 16 символов; Base64 «Привет» → `0J/RgNC40LLQtdGC`, SHA-256(`abc`) совпал
+с эталоном, UUID v4 валидный, Unix 0 → 01.01.1970. QR на телефоне владельцу ещё проверить.
+
+Цель: QR-генератор и сканер, чистка ссылок, обложки YouTube, рулетка со списком,
+магический шар, генератор паролей и мини-набор (Base64, SHA-256, UUID, Unix-время).
+Библиотеки: `qrcode` (MIT) и `jsQR` (Apache-2.0), `@types/qrcode` — только типы.
+Обе рабочие библиотеки импортируются лениво внутри своих инструментов.
+
+Файлы:
+- `src/lib/utils/links.ts` + `links.test.ts` — чистка URL от трекеров и распаковка редиректов.
+- `src/lib/utils/youtube.ts` + `youtube.test.ts` — разбор ссылки и id видео.
+- `src/lib/utils/wheel.ts` + `wheel.test.ts` — случайный выбор без повторов.
+- `src/lib/utils/password.ts` + `password.test.ts` — генерация через Web Crypto.
+- `src/lib/utils/encoding.ts` + `encoding.test.ts` — Base64 UTF-8, hex, Unix-время.
+- `src/data/magicBall.ts` + `magicBall.test.ts` — ответы шара.
+- `src/tools/utils/qr-generator/QrGenerator.tsx` — `qr-generator`.
+- `src/tools/utils/qr-scanner/{QrScanner.tsx,useScanner.ts}` — `qr-scanner`.
+- `src/tools/utils/link-cleaner/LinkCleaner.tsx` — `link-cleaner`.
+- `src/tools/utils/youtube-thumbnail/YoutubeThumbnail.tsx` — `youtube-thumbnail`.
+- `src/tools/utils/wheel/Wheel.tsx` — `wheel`.
+- `src/tools/utils/magic-ball/MagicBall.tsx` — `magic-ball`.
+- `src/tools/utils/password-generator/PasswordGenerator.tsx` — `password-generator`.
+- `src/tools/utils/dev-toolkit/{DevToolkit.tsx,panels.tsx}` — `dev-toolkit`.
+- записи в `src/registry/tools.ts`, группа `utils`.
+
+1. **QR-генератор** — `qr-generator`. Текст или ссылка, размер 256/512/1024, поля 0–4,
+   уровень коррекции L/M/Q/H. Предпросмотр, скачивание PNG и SVG, понятная ошибка пустого ввода.
+2. **QR-сканер** — `qr-scanner`. Загрузка фото с QR и камера (getUserMedia). Распознавание
+   через `jsQR`, показ текста и копирование. Ошибки: нет QR, камера запрещена, файл не картинка.
+   Камера останавливается при уходе с экрана.
+3. **Чистка ссылок** — `link-cleaner`. Убирает `utm_*`, `fbclid`, `gclid`, `yclid`, `si`,
+   `igshid`, `mkt_tok`, `_openstat`, `twclid`, `ttclid`; распаковывает редиректы Google
+   и `l.facebook.com`. Показывает результат, сколько параметров убрано, копирование.
+4. **Обложки YouTube** — `youtube-thumbnail`. Разбирает `watch?v=`, `youtu.be`, `shorts`,
+   `embed`, `live`; показывает 4 размера обложки, копирование ссылки и скачивание.
+5. **Рулетка** — `wheel`. Список по одному пункту в строке, случайный выбор без анимации,
+   опция «убирать выбранное», история и сброс. Пустой список и один пункт — понятные сообщения.
+6. **Магический шар** — `magic-ball`. Вопрос и случайный ответ из набора; история последних
+   ответов, кнопка «Спросить ещё». Пустой вопрос не блокирует ответ.
+7. **Генератор паролей** — `password-generator`. Длина 8–64, буквы в обоих регистрах, цифры,
+   символы, исключение похожих `il1Lo0O`, количество 1–10. Криптостойкий источник, оценка
+   надёжности, копирование.
+8. **Мини-набор** — `dev-toolkit`. Вкладки: Base64 (UTF-8, кодирование и декодирование),
+   SHA-256 (hex), UUID v4, Unix-время (секунды/миллисекунды ↔ дата, «сейчас»).
+
+Тесты: удаление `utm_*` и клик-идентификаторов с сохранением полезных параметров; распаковка
+`google.com/url?q=`; разбор всех форм ссылок YouTube и мусорных ссылок; выбор из списка
+без повторов и с повторами; пароль нужной длины, только разрешённые символы, ошибка пустого
+набора; Base64 туда-обратно с кириллицей и эмодзи, неверный Base64; Unix-время; ответы шара.
+Приёмка: `#/tool/qr-generator`, `#/tool/qr-scanner`, `#/tool/link-cleaner`,
+`#/tool/youtube-thumbnail`, `#/tool/wheel`, `#/tool/magic-ball`,
+`#/tool/password-generator`, `#/tool/dev-toolkit` открываются напрямую; QR читается сканером
+телефона; ссылка чистится от `utm_*`, `fbclid`, `gclid`, `yclid`, `si`; на 360px нет
+горизонтального скролла; консоль без ошибок; build/test/lint зелёные.
