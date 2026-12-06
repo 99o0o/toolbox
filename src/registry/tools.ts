@@ -508,6 +508,14 @@ export const TOOLS: Tool[] = [
     tags: ['шум', 'белый шум', 'розовый шум', 'коричневый шум', 'сон', 'концентрация', 'звук'],
     component: lazy(() => import('@/tools/audio/noise/NoiseGenerator')),
   },
+  {
+    id: 'mp3-tags',
+    group: 'audio',
+    title: 'Теги MP3',
+    description: 'Читает и записывает название, исполнителя, альбом, год, жанр и обложку.',
+    tags: ['mp3', 'теги', 'id3', 'обложка', 'альбом', 'исполнитель', 'жанр', 'название'],
+    component: lazy(() => import('@/tools/audio/mp3-tags/Mp3Tags')),
+  },
 ]
 
 export function getTool(id: string): Tool | undefined {
